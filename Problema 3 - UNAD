@@ -1,0 +1,52 @@
+# FASE FINAL
+# UNAD - Fundamentos de Programacion
+# Fase 5 - Evaluacion Final POA
+# Problema 3: Sistema de control de inventario
+# Estudiante: Danilo Alzate Cardona
+
+# Matriz de inventario:
+# [Codigo, Nombre del articulo, Stock actual, Stock minimo requerido]
+
+inventario = [
+    [101, "Arroz", 8, 20],
+    [102, "Aceite", 15, 10],
+    [103, "Azucar", 4, 12],
+    [104, "Cafe", 6, 6],
+    [105, "Leche", 0, 18],
+    [106, "Frijol", 25, 15]
+]
+
+
+# Funcion que calcula cuantas unidades se deben solicitar.
+def calcular_cantidad_pedir(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        cantidad_pedir = stock_minimo - stock_actual
+    else:
+        cantidad_pedir = 0
+
+    return cantidad_pedir
+
+
+# Procedimiento que recorre el inventario y muestra el informe.
+def mostrar_informe(inventario):
+    print("\n==============================================")
+    print("       INFORME DE REABASTECIMIENTO")
+    print("==============================================")
+    print("{:<15} {:>18}".format("ARTICULO", "CANTIDAD A PEDIR"))
+    print("----------------------------------------------")
+
+    for articulo in inventario:
+        nombre = articulo[1]
+        stock_actual = articulo[2]
+        stock_minimo = articulo[3]
+
+        cantidad = calcular_cantidad_pedir(stock_actual, stock_minimo)
+
+        print("{:<15} {:>18}".format(nombre, cantidad))
+
+    print("----------------------------------------------")
+    print("Fin del informe.")
+
+
+# Programa principal
+mostrar_informe(inventario)
